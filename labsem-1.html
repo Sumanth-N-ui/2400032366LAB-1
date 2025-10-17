@@ -1,0 +1,71 @@
+import React from "react";
+import { BrowserRouter, Routes, Route, Link, Outlet } from "react-router-dom";
+import { createUseStyles } from "react-jss";
+
+const useStyles = createUseStyles({
+  container: {
+    padding: 20,
+  },
+  nav: {
+    marginBottom: 20,
+  },
+  link: {
+    marginRight: 15,
+    textDecoration: "none",
+    color: "#007bff",
+    "&:hover": {
+      textDecoration: "underline",
+    },
+  },
+});
+
+function Dashboard() {
+  const classes = useStyles();
+
+  return (
+    <div className={classes.container}>
+      <h1>Dashboard</h1>
+      <nav className={classes.nav}>
+        <Link to="profile" className={classes.link}>Profile</Link>
+        <Link to="settings" className={classes.link}>Settings</Link>
+      </nav>
+      <Outlet />
+    </div>
+  );
+}
+
+function Profile() {
+  const classes = useStyles();
+  return <h2 className={classes.container}>This is the Profile Page</h2>;
+}
+
+function Settings() {
+  const classes = useStyles();
+  return <h2 className={classes.container}>This is the Settings Page</h2>;
+}
+
+function Home() {
+  const classes = useStyles();
+  return (
+    <div className={classes.container}>
+      <h1>Welcome Home</h1>
+      <Link to="/dashboard" className={classes.link}>Go to Dashboard</Link>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/dashboard" element={<Dashboard />}>
+          <Route path="profile" element={<Profile />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
